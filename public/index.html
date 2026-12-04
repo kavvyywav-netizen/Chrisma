@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRIS-MA CHRIS 🎄 | Secret Christmas Gift Exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Glowing Christmas String Lights -->
+  <div class="christmas-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <button class="brand-btn" id="nav-home-btn" aria-label="Go to Home">
+      <span class="brand-icon">🎄</span>
+      <span class="brand-text">CHRIS-MA CHRIS</span>
+    </button>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" id="nav-join-btn">Join / Open My Gift</button>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="floating-ornaments" aria-hidden="true">
+          <span class="float-item f1">❄️</span>
+          <span class="float-item f2">✨</span>
+          <span class="float-item f3">🎁</span>
+          <span class="float-item f4">❄️</span>
+        </div>
+
+        <!-- Custom Festive SVG Illustration: Santa, Christmas Tree & Gift Boxes -->
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 360 170" class="festive-svg">
+            <!-- Ground Snow -->
+            <ellipse cx="180" cy="158" rx="165" ry="12" fill="rgba(255,255,255,0.22)" />
+            <!-- Christmas Tree -->
+            <rect x="82" y="128" width="16" height="24" rx="3" fill="#5C3A21" />
+            <polygon points="90,26 42,82 138,82" fill="#165B33" />
+            <polygon points="90,52 34,110 146,110" fill="#1E7442" />
+            <polygon points="90,78 26,134 154,134" fill="#14532D" />
+            <!-- Tree Star -->
+            <polygon points="90,10 94,20 105,20 96,26 99,36 90,30 81,36 84,26 75,20 86,20" fill="#FBBF24" />
+            <!-- Ornaments -->
+            <circle cx="76" cy="72" r="4.5" fill="#DC2626" />
+            <circle cx="104" cy="68" r="4.5" fill="#FBBF24" />
+            <circle cx="65" cy="102" r="5" fill="#FBBF24" />
+            <circle cx="92" cy="96" r="5" fill="#DC2626" />
+            <circle cx="115" cy="104" r="5" fill="#FFFBEB" />
+            <circle cx="56" cy="124" r="5" fill="#DC2626" />
+            <circle cx="122" cy="124" r="5" fill="#FBBF24" />
+
+            <!-- Cute Santa Character -->
+            <circle cx="205" cy="118" r="28" fill="#B91C1C" />
+            <rect x="177" y="116" width="56" height="8" rx="2" fill="#1C1917" />
+            <rect x="200" y="114" width="10" height="12" rx="2" fill="#FBBF24" />
+            <!-- Santa Head & Beard -->
+            <circle cx="205" cy="82" r="18" fill="#FDE68A" />
+            <path d="M187,84 Q205,114 223,84 Q216,94 205,94 Q194,94 187,84 Z" fill="#FFFFFF" />
+            <circle cx="199" cy="78" r="2.2" fill="#1C1917" />
+            <circle cx="211" cy="78" r="2.2" fill="#1C1917" />
+            <circle cx="205" cy="83" r="3" fill="#EF4444" />
+            <!-- Santa Hat -->
+            <path d="M187,73 Q205,42 230,66 L223,74 Z" fill="#DC2626" />
+            <rect x="185" y="70" width="40" height="7" rx="3.5" fill="#FFFFFF" />
+            <circle cx="232" cy="67" r="5.5" fill="#FFFFFF" />
+
+            <!-- Wrapped Gift Boxes -->
+            <rect x="255" y="116" width="38" height="36" rx="4" fill="#991B1B" />
+            <rect x="271" y="116" width="6" height="36" fill="#FBBF24" />
+            <rect x="255" y="131" width="38" height="6" fill="#FBBF24" />
+            <path d="M274,116 C264,105 260,116 274,116 C288,116 284,105 274,116" stroke="#FBBF24" stroke-width="3" fill="none" />
+
+            <rect x="298" y="126" width="30" height="26" rx="4" fill="#15803D" />
+            <rect x="310" y="126" width="6" height="26" fill="#FEF3C7" />
+            <rect x="298" y="136" width="30" height="6" fill="#FEF3C7" />
+          </svg>
+        </div>
+
+        <div class="badge-pill">✨ Traditional Paper-Bowl Magic, Digitized</div>
+        <h1 class="main-title">CHRIS-MA CHRIS</h1>
+        <p class="subtitle">Pick a name. Keep it secret. Spread the Christmas magic!</p>
+
+        <div class="hero-cta-group">
+          <button id="btn-go-create" class="btn btn-gold btn-lg">
+            <span>🎅</span> Create a Group
+          </button>
+          <button id="btn-go-join" class="btn btn-emerald btn-lg">
+            <span>🎁</span> Join a Group
+          </button>
+        </div>
+
+        <div class="how-it-works">
+          <div class="step-pill"><strong>1.</strong> Add names to the bowl</div>
+          <div class="step-pill"><strong>2.</strong> Shuffle paper slips</div>
+          <div class="step-pill"><strong>3.</strong> Unwrap your secret child</div>
+          <div class="step-pill"><strong>4.</strong> Reveal on Christmas Day</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CREATE A GROUP VIEW ==================== -->
+    <section id="view-create" class="view">
+      <div class="glass-card">
+        <div class="card-header">
+          <button class="btn-back" data-target="view-home">← Back</button>
+          <h2>🎄 Start a Chris-ma Chris Bowl</h2>
+          <p>Set up your group, add everyone's names, and generate your secret invite links.</p>
+        </div>
+
+        <form id="create-group-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="group-name">Group Name *</label>
+              <input type="text" id="group-name" placeholder="e.g., North Pole Squad 2026" required />
+            </div>
+
+            <div class="form-group">
+              <label for="organizer-name">Your Name (Organizer / Chris Mom) *</label>
+              <input type="text" id="organizer-name" placeholder="e.g., Kavya" required />
+            </div>
+
+            <div class="form-group">
+              <label for="exchange-date">Gift Exchange / Reveal Date *</label>
+              <input type="date" id="exchange-date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="gift-budget">Optional Gift Budget</label>
+              <input type="text" id="gift-budget" placeholder="e.g., ₹500 or $25" />
+            </div>
+          </div>
+
+          <div class="participants-builder">
+            <label>Add Participants' Names (Minimum 3 total including you) *</label>
+            <div class="add-person-row">
+              <input type="text" id="new-participant-input" placeholder="Enter friend or family member's name..." />
+              <button type="button" id="btn-add-participant" class="btn btn-emerald">+ Add</button>
+            </div>
+            <ul id="participant-chips" class="chip-list"></ul>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block btn-lg">
+            ✨ Create Bowl & Generate Invite Link
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 3. JOIN / ACCESS GROUP VIEW ==================== -->
+    <section id="view-join" class="view">
+      <div class="glass-card narrow-card">
+        <div class="card-header">
+          <button class="btn-back" data-target="view-home">← Back</button>
+          <h2>🎟️ Enter the Gift Exchange</h2>
+          <p>Enter your Group Code—and if you already have your Secret Key, paste it below to open your private assignment.</p>
+        </div>
+
+        <form id="join-group-form">
+          <div class="form-group">
+            <label for="join-code">Group Code *</label>
+            <input type="text" id="join-code" placeholder="e.g., XMAS-8K2P9" style="text-transform: uppercase;" required />
+          </div>
+
+          <div class="form-group">
+            <label for="join-token">Your Secret Key (Optional — required to view your assigned name)</label>
+            <input type="text" id="join-token" placeholder="Paste your personal secret token..." />
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">Continue to Group →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GROUP LOBBY & PAPER BOWL SHUFFLE ==================== -->
+    <section id="view-lobby" class="view">
+      <div class="glass-card">
+        <div class="lobby-top">
+          <div>
+            <span class="status-badge" id="lobby-status-badge">Waiting for Shuffle</span>
+            <h2 id="lobby-group-title">Group Name</h2>
+            <p class="meta-line">
+              📅 Reveal Date: <strong id="lobby-date"></strong> &nbsp;|&nbsp;
+              💰 Budget: <strong id="lobby-budget"></strong>
+            </p>
+          </div>
+          <div class="code-box">
+            <span class="code-label">GROUP CODE</span>
+            <strong id="lobby-code">XMAS-00000</strong>
+            <button id="btn-copy-invite" class="btn btn-sm btn-gold">📋 Copy Invite Link</button>
+          </div>
+        </div>
+
+        <!-- Digital Name Bowl -->
+        <div class="bowl-stage">
+          <div id="paper-bowl" class="paper-bowl">
+            <div class="bowl-rim"></div>
+            <div id="paper-slips-container" class="paper-slips-container">
+              <!-- Folded paper slips rendered dynamically -->
+            </div>
+            <div class="bowl-base">🎄 CHRIS-MA BOWL 🎄</div>
+          </div>
+          <p id="bowl-caption" class="bowl-caption">Folded paper slips are resting in the bowl...</p>
+        </div>
+
+        <!-- Add Late Participant before shuffle -->
+        <div id="lobby-add-box" class="add-person-row compact-row">
+          <input type="text" id="lobby-new-name" placeholder="Add another participant before shuffling..." />
+          <button type="button" id="btn-lobby-add" class="btn btn-emerald">+ Add Name</button>
+        </div>
+
+        <!-- Organizer Controls -->
+        <div id="organizer-shuffle-panel" class="organizer-panel hidden">
+          <h3>🎅 Organizer Controls</h3>
+          <p>Once everyone is in the bowl, shuffle the slips! Nobody can draw themselves.</p>
+          <button id="btn-shuffle-bowl" class="btn btn-gold btn-lg">
+            🎲 Shuffle & Draw Names Now!
+          </button>
+        </div>
+
+        <!-- Secret Links Distribution Table (Visible ONLY to Organizer after Shuffle) -->
+        <div id="secret-links-panel" class="secret-links-panel hidden">
+          <h3>🔐 Private Participant Links (Share Individually!)</h3>
+          <p class="warning-text">⚠️ Send each person ONLY their own secret link so nobody peeks at someone else's draw!</p>
+          <div id="secret-links-list" class="secret-links-list"></div>
+        </div>
+
+        <!-- Navigation to Personal Gift Box or Christmas Day Reveal -->
+        <div class="lobby-footer-actions">
+          <button id="btn-open-my-portal" class="btn btn-gold hidden">🎁 Open My Secret Assignment</button>
+          <button id="btn-go-reveal-page" class="btn btn-crimson hidden">🎉 Christmas Day Grand Reveal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PRIVATE ASSIGNMENT & WISHLIST VIEW ==================== -->
+    <section id="view-private" class="view">
+      <div class="glass-card">
+        <div class="card-header">
+          <button class="btn-back" id="btn-private-to-lobby">← Group Overview</button>
+          <div class="secret-banner">🤫 TOP SECRET — FOR <span id="me-name-heading">YOUR</span> EYES ONLY</div>
+          <h2 id="private-group-name">Group Name</h2>
+        </div>
+
+        <!-- Animated 3D Christmas Gift Box Reveal -->
+        <div id="gift-reveal-stage" class="gift-stage">
+          <p class="instruction-text" id="gift-tap-hint">Tap the magical Christmas gift box to reveal who you are buying for!</p>
+
+          <div id="gift-box-3d" class="gift-box" role="button" tabindex="0" aria-label="Open your secret gift box">
+            <div class="gift-lid">
+              <div class="gift-bow">🎀</div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+            </div>
+          </div>
+
+          <!-- Revealed Secret Name Card -->
+          <div id="revealed-assignment-card" class="revealed-card hidden">
+            <span class="sparkle-tag">✨ YOU ARE THE CHRIS MOM FOR ✨</span>
+            <h1 id="assigned-child-name" class="child-name-display">Name</h1>
+            <p class="secret-reminder">🤫 <strong>Keep it Secret!</strong> Don't drop any hints until <span id="private-reveal-date"></span>!</p>
+          </div>
+        </div>
+
+        <hr class="festive-divider" />
+
+        <!-- Two-Column Wishlist Section -->
+        <div class="wishlist-grid">
+          <!-- Left: Assigned Chris Child's Wishlist -->
+          <div class="wishlist-box child-wishlist-box">
+            <h3>🎁 <span id="child-wishlist-owner">Your Chris Child</span>'s Wishlist</h3>
+            <p class="small-muted">Only you can see their preferences to help you pick the perfect gift!</p>
+            <div id="child-wishlist-content" class="wishlist-display">
+              <p><strong>❤️ Likes & Interests:</strong> <span id="child-likes">Not added yet</span></p>
+              <p><strong>🚫 Dislikes / Allergies:</strong> <span id="child-dislikes">Not added yet</span></p>
+              <p><strong>💡 Specific Gift Ideas:</strong> <span id="child-ideas">Not added yet</span></p>
+            </div>
+          </div>
+
+          <!-- Right: My Own Wishlist for My Secret Chris Mom -->
+          <div class="wishlist-box my-wishlist-box">
+            <h3>📝 Your Wishlist (For Your Secret Chris Mom)</h3>
+            <p class="small-muted">Help your secret Chris Mom choose something you'll love!</p>
+            <form id="my-wishlist-form">
+              <div class="form-group">
+                <label for="my-likes">Things I Love</label>
+                <input type="text" id="my-likes" placeholder="e.g., Coffee, mystery novels, cozy socks, scented candles" />
+              </div>
+              <div class="form-group">
+                <label for="my-dislikes">Dislikes / No-Gos</label>
+                <input type="text" id="my-dislikes" placeholder="e.g., Dark chocolate, wool sweaters" />
+              </div>
+              <div class="form-group">
+                <label for="my-ideas">Gift Ideas</label>
+                <textarea id="my-ideas" rows="2" placeholder="e.g., Desk plant, insulated mug, board game..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-emerald btn-block">💾 Save My Wishlist</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="center-action">
+          <button id="btn-private-to-reveal" class="btn btn-crimson">🎄 Go to Christmas Day Reveal Page</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CHRISTMAS DAY GRAND REVEAL VIEW ==================== -->
+    <section id="view-reveal" class="view">
+      <div class="glass-card reveal-celebration-card">
+        <div class="card-header">
+          <button class="btn-back" id="btn-reveal-back">← Back</button>
+          <span class="badge-pill">🎅 MERRY CHRISTMAS!</span>
+          <h2 id="reveal-page-title">The Grand Christmas Reveal</h2>
+          <p id="reveal-page-subtitle">See who was secretly spreading Christmas cheer for whom!</p>
+        </div>
+
+        <!-- Locked State (Before Exchange Date) -->
+        <div id="reveal-locked-state" class="locked-box">
+          <div class="lock-icon">🔒🎄</div>
+          <h3>Not Quite Christmas Yet!</h3>
+          <p>The grand reveal automatically unlocks on <strong id="locked-reveal-date"></strong>.</p>
+          <button id="btn-organizer-force-reveal" class="btn btn-gold hidden">
+            ✨ Organizer: Unlock Christmas Reveal Early
+          </button>
+        </div>
+
+        <!-- Unlocked Celebration State -->
+        <div id="reveal-unlocked-state" class="hidden">
+          <div id="reveal-pairs-grid" class="reveal-pairs-grid">
+            <!-- Animated reveal cards rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with 🎄 & ✨ for <strong>CHRIS-MA CHRIS</strong> — Keep the secret alive!</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
