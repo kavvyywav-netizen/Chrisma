@@ -1,0 +1,12 @@
+{
+  "name": "chris-ma-chris",
+  "version": "1.0.0",
+  "description": "CHRIS-MA CHRIS - Secret Christmas Gift Exchange",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
